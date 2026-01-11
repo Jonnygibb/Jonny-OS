@@ -18,3 +18,14 @@ fn panic(_info: &PanicInfo) -> ! {
 ```
 
 This function loops indefinitely if a panic occurs. The return type ! indicates that this function will never return, which is expected. Thats called a diverging function.
+
+## Name Mangling
+
+Most systems look for a _start() function to be the entry point for a program. If the compiler was left to its own devices, it would generate a totally unique, garbage namesake for the function. Using the no_mangle option prevents this.
+
+```rust
+#[unsafe(no_mangle)]
+pub extern "C" fn _start() -> ! {
+    loop{}
+}
+```

@@ -3,10 +3,18 @@ name = "jonny_os"
 version = "0.1.0"
 edition = "2024"
 
+
+[[bin]]
+name = "blog_os"
+test = false
+bench = false
+
 [dependencies]
 
 [profile.dev]
-panic = "abort"
+panic = "abort" // Dont attempt to unwind on panic
 
 [profile.release]
-panic = "abort"
+panic = "abort"  // Dont attempt to unwind on panic
+
+
