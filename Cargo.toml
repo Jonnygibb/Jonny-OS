@@ -5,16 +5,9 @@ edition = "2024"
 
 
 [[bin]]
-name = "blog_os"
+name = "jonny_os"
 test = false
 bench = false
 
 [dependencies]
-
-[profile.dev]
-panic = "abort" // Dont attempt to unwind on panic
-
-[profile.release]
-panic = "abort"  // Dont attempt to unwind on panic
-
-
+bootloader = "0.9"
